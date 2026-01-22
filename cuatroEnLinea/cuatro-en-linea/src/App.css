@@ -1,0 +1,47 @@
+.tablero{
+    display: grid;
+    grid-template-columns: repeat(7, 100px);
+    grid-template-rows: repeat(6, 100px);
+    background-color: #111;
+    padding: 16px;
+    
+}
+
+.casilla{
+    border: 1px solid #555;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px;
+}
+
+.casilla:hover{
+    border: 1px solid #999;
+    cursor: pointer;
+}
+
+.ficha{
+    font-size: 40px;
+}
+
+
+
+.modal{
+    position: absolute;
+    height: 110vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    background-color: #11111190;
+}
+button{
+    background-color: #111;
+    border: #444 1px solid;
+    color: #ddd;
+    padding: 8px;
+
+}
