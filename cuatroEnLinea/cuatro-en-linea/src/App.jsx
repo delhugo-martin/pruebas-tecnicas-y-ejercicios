@@ -42,14 +42,16 @@ export function App(){
         
         // control horizontal
         for(let i=0; i<43;i++){
+            const excluidos_horizontal = [4,5,6,11,12,13,18,19,20,25,26,27,32,33,34]
+
             if(newTablero[i]===turno
                 && newTablero[i+1]===turno
                 && newTablero[i+2]===turno
                 && newTablero[i+3]===turno){
+                if (excluidos_horizontal.includes(i)) {continue}// evitamos los bordes en horizontal
                 confetti()
                 ganador()
-
-
+                return
             }
         }
         // control vertical
@@ -60,32 +62,35 @@ export function App(){
                 && newTablero[i+21]===turno){
                 confetti()
                 ganador()
-
-
+                return
             }
         }
-        // control diagonal hacia derecha
+        // control diagonal primero hacia derecha
         for(let i=0; i<43;i++){ 
+            const excluidos_derecha = [4,5,6,11,12,13,18,19,20]
             if(newTablero[i]===turno 
                 && newTablero[i+8]===turno
                 && newTablero[i+16]===turno
                 && newTablero[i+24]===turno){
+
+                if (excluidos_derecha.includes(i)) {continue}// evitamos los bordes en diagonal
                 confetti()
-
                 ganador()
-
-
+                return
             }
         }
-        // control diagonal hacia izquierda
+        // control diagonal prmero hacia izquierda
         for(let i=0; i<43;i++){ 
+            const excluidos_izquerda = [0,1,2,7,8,9,14,15,16,21,22,23]
             if(newTablero[i]===turno 
                 && newTablero[i+6]===turno
                 && newTablero[i+12]===turno
-                && newTablero[i+18]===turno){
+                && newTablero[i+18]===turno
+                ){
+                if (excluidos_izquerda.includes(i)) {continue}// evitamos los bordes en diagonal
                 confetti()
                 ganador()
-
+                return
             }
         }
 
@@ -94,7 +99,6 @@ export function App(){
     }//////
 
     // RESETEO 
-    // 39:00
     const handleReset = () => {
         setTablero(Array(42).fill(null))
         setTurno(TURNO.x)

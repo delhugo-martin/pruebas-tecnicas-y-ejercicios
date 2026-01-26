@@ -1,3 +1,9 @@
+# 4 en linea
+Desarrollo de este juego usando react con vite. La logica está casi terminada, solo falta corregir los bordes.
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
