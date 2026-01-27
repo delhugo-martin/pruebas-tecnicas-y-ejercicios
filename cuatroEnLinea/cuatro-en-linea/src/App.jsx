@@ -32,9 +32,14 @@ export function App(){
         if(!tablero[index+7] && index < 35) return // control de posicion de ficha
 
         const newTablero = [... tablero]
-        
+    
         newTablero[index] = turno // la casilla seleccionada toma el valor turno
         setTablero(newTablero)
+
+         if(!newTablero.includes(null)){
+            empate()
+            console.log("empate")
+        }
         // LOGICA DE 4 EN LINEA
         // Hay que trabajar con newTablero pq tiene los estados actualizados
         // La solucion no tiene que depender de donde clickeo, sino verificar
@@ -94,27 +99,39 @@ export function App(){
             }
         }
 
+        // control de empate
+
+
+        // cambio de turno
         const newTurno = turno === TURNO.x ? TURNO.o : TURNO.x
         setTurno(newTurno)
     }//////
 
     // RESETEO 
-    const handleReset = () => {
-        setTablero(Array(42).fill(null))
-        setTurno(TURNO.x)
-        setResultado(RESULTADO.partidaEnCurso)
-    }
+        const handleReset = () => {
+            setTablero(Array(42).fill(null))
+            setTurno(TURNO.x)
+            setResultado(RESULTADO.partidaEnCurso)
+        }
 
     const ganador = () => {
         const newResultado = RESULTADO.ganador
         setResultado(newResultado)
-
     }
+    const empate = () => {
+        const newResultado = RESULTADO.empate
+        setResultado(newResultado)
+        
+    }    
    
    return(
     <main>
     
         <h1>4enLinea</h1>
+
+        <section>
+            <button onClick={handleReset}>Resetear el juego</button>
+        </section>
 
         <section className='tablero'>
             {tablero.map((_,index)=>{
@@ -131,12 +148,22 @@ export function App(){
                 })}
         </section>
 
-            {resultado !=='Partida en curso' &&(
+            {resultado ==='Ganador' &&(
                  <section className='modal'>
                     <h1>El ganador es</h1>
                     <h1>{turno}</h1>
+                    <button onClick={handleReset}>
+                        Resetear el juego
+                    </button>
+                </section>
+            )
+
+            }
 
 
+            {resultado ==='Empate' &&(
+                 <section className='modal'>
+                    <h1>Empate!</h1>
                     <button onClick={handleReset}>
                         Resetear el juego
                     </button>
@@ -147,7 +174,7 @@ export function App(){
 
 
   
-
+    
 
 
 
