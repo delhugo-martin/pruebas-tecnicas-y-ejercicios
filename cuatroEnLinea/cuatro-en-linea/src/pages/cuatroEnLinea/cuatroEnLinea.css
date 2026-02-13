@@ -30,7 +30,7 @@
 
 .modal{
     position: absolute;
-    height: 120vh;
+    height: 130vh;
     width: 100vw;
     top: 0;
     left: 0;
@@ -43,6 +43,24 @@ button{
     background-color: #111;
     border: #444 1px solid;
     color: #ddd;
-    padding: 8px;
+    padding: 4px 12px;
+    cursor: pointer;
+
+}
+
+.sectionMenu{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.sectionMenu *{
+    margin: 4px 32px;
+    padding: 8px 20px;
+}
+
+
+.turno{
+    border: #444 1px solid;
 
 }

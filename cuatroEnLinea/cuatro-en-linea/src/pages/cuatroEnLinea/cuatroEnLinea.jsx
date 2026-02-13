@@ -9,6 +9,7 @@ export function CuatroEnLinea(){
 
  // creamos tablero
     const [tablero, setTablero] = useState(Array(42).fill(null))
+    const estiloTurno = ''
     
     //creamos casillas
     const Casilla = ({children, updateCasilla,index})=>{
@@ -123,7 +124,9 @@ export function CuatroEnLinea(){
         const newResultado = RESULTADO.empate
         setResultado(newResultado)
         
-    }    
+    }
+    
+
  
     
 
@@ -134,8 +137,11 @@ export function CuatroEnLinea(){
     
         <h1>4enLinea</h1>
 
-        <section>
-            <button onClick={handleReset}>Resetear el juego</button>
+        <section className='sectionMenu'>
+            <button onClick={handleReset}>Resetear partida</button>
+            <h1 className={estiloTurno}>△</h1>
+            <h1 className={!estiloTurno}>○</h1>
+
         </section>
 
         <section className='tablero'>
@@ -158,7 +164,7 @@ export function CuatroEnLinea(){
                     <h1>El ganador es</h1>
                     <h1>{turno}</h1>
                     <button onClick={handleReset}>
-                        Resetear el juego
+                        Resetear partida
                     </button>
                 </section>
             )
@@ -170,7 +176,7 @@ export function CuatroEnLinea(){
                  <section className='modal'>
                     <h1>Empate!</h1>
                     <button onClick={handleReset}>
-                        Resetear el juego
+                        Resetear partida
                     </button>
                 </section>
             )
