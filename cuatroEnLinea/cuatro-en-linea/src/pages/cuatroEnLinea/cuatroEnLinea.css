@@ -6,6 +6,8 @@
     grid-template-columns: repeat(7, 100px);
     grid-template-rows: repeat(6, 100px);
     background-color: #111;
+    background-color: #444;
+
     padding: 16px;
     
 }
